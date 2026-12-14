@@ -2,7 +2,7 @@ const ig = 'https://www.instagram.com/'
 const username = 'soucarlosalb'
 const profile = ig + username + '/'
 function photo(file: string, alt: string, post: string) {
-  return { file, src: '/midia/' + file + '.webp', thumb: '/midia/' + file + '-sm.webp', alt, source: ig + 'p/' + post + '/' }
+  return { file, src: './midia/' + file + '.webp', thumb: './midia/' + file + '-sm.webp', alt, source: ig + 'p/' + post + '/' }
 }
 export type Photo = ReturnType<typeof photo>
 
@@ -23,8 +23,8 @@ const photos = {
 function reel(file: string, code: string, title: string, duration: string, description: string, wide = false) {
   return {
     title, duration, description, wide, source: ig + 'reel/' + code + '/',
-    video: '/midia/' + file + '.mp4', preview: '/midia/' + file + '-preview.mp4',
-    poster: '/midia/' + file + '-sm.webp', captions: '/midia/' + file + '.vtt',
+    video: './midia/' + file + '.mp4', preview: './midia/' + file + '-preview.mp4',
+    poster: './midia/' + file + '-sm.webp', captions: './midia/' + file + '.vtt',
   }
 }
 export type Reel = ReturnType<typeof reel>
@@ -87,7 +87,7 @@ export const creator = {
   contact: { title: 'Vamos criar juntos?', conditions: 'Valores e disponibilidade sob consulta.' },
   seo: {
     description: 'Carlos Alberto, empreendedor e estrategista digital à frente da Agência Nebul. Portfólio, audiência no Instagram e parcerias em João Pessoa, PB.',
-    image: '/midia/perfil.webp',
+    image: './midia/perfil.webp',
   },
   theme: {
     ink: '#050505', paper: '#f6f5f2', gray: '#b4b4b4', panel: '#101010',

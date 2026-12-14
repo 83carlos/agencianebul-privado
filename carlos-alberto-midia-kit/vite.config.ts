@@ -11,6 +11,7 @@ const hero = creator.cover[0].photo
 const absolute = (path: string) => origin ? new URL(path, origin).href : path
 
 export default defineConfig({
+  base: './',
   plugins: [react(), {
     name: 'media-kit',
     transformIndexHtml(html) {
@@ -25,7 +26,7 @@ export default defineConfig({
         `<meta property="og:image" content="${escape(absolute(creator.seo.image))}">`,
         `<meta property="og:image:alt" content="${escape(hero.alt)}">`,
         `<meta name="twitter:card" content="summary_large_image">`,
-        `<link rel="icon" href="/favicon.svg" type="image/svg+xml">`,
+        `<link rel="icon" href="./favicon.svg" type="image/svg+xml">`,
         `<link rel="preload" href="${hero.src}" as="image" imagesrcset="${hero.thumb} 600w, ${hero.src} 1440w" imagesizes="(max-width: 700px) 100vw, 100vh" fetchpriority="high">`,
       ]
       if (origin) tags.push(
